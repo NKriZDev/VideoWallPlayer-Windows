@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">VideoWall Player</title>
+  <desc id="desc">From schedules to screens. Windows playback and web management.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a1528"/><stop offset="1" stop-color="#172b46"/></linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity=".025"/></pattern>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="24" fill="url(#grid)"/>
+  <path d="M60 64h42" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+  <text x="60" y="110" fill="#8eb9d5" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="3">PLAYBACK. SCHEDULING. CONTROL.</text>
+  <text x="56" y="188" fill="#f0f7ff" font-family="Segoe UI,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-2">VideoWall Player</text>
+  <text x="60" y="234" fill="#b2c4dc" font-family="Segoe UI,Arial,sans-serif" font-size="24">From schedules to screens.</text>
+  <rect x="60" y="272" width="112" height="30" rx="15" fill="#243f5c"/>
+  <text x="116" y="292" text-anchor="middle" fill="#d5edff" font-family="Segoe UI,Arial,sans-serif" font-size="12">WINDOWS X64</text>
+  <rect x="184" y="272" width="112" height="30" rx="15" fill="#243f5c"/>
+  <text x="240" y="292" text-anchor="middle" fill="#d5edff" font-family="Segoe UI,Arial,sans-serif" font-size="12">SCHEDULES</text>
+  <rect x="308" y="272" width="128" height="30" rx="15" fill="#243f5c"/>
+  <text x="372" y="292" text-anchor="middle" fill="#d5edff" font-family="Segoe UI,Arial,sans-serif" font-size="12">WEB MANAGER</text>
+  <g transform="translate(752 68)">
+    <rect width="368" height="220" rx="17" fill="#0e2037" stroke="#426180"/>
+    <rect x="14" y="14" width="164" height="88" rx="8" fill="#174d67"/>
+    <rect x="190" y="14" width="164" height="88" rx="8" fill="#283d6e"/>
+    <rect x="14" y="114" width="164" height="88" rx="8" fill="#234867"/>
+    <rect x="190" y="114" width="164" height="88" rx="8" fill="#1f5a5c"/>
+    <path d="M80 43l30 17-30 17zM256 143l30 17-30 17z" fill="#8edcff"/>
+    <path d="M213 44h104m-104 13h78m-78 13h92M40 143h106m-106 13h70m-70 13h92" stroke="#7aa9cd" stroke-width="4" stroke-linecap="round"/>
+    <path d="M151 220v20m66-20v20m-86 0h106" stroke="#426180" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

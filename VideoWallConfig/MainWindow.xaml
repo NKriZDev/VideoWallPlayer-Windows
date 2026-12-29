@@ -1,0 +1,183 @@
+<Window x:Class="VideoWallConfig.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:VideoWall.Core;assembly=VideoWall.Core"
+        xmlns:system="clr-namespace:System;assembly=mscorlib"
+        Title="VideoWall Config"
+        Width="1100"
+        Height="820"
+        Background="#F5F7FB"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="#D7DCE7"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="6"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="SectionTitle">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#1F2A44"/>
+        </Style>
+    <ObjectDataProvider x:Key="OrderModes" MethodName="GetValues" ObjectType="{x:Type system:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:OrderMode" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="OrientationModes" MethodName="GetValues" ObjectType="{x:Type system:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="core:OrientationMode" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Orientation="Vertical">
+            <TextBlock Text="VideoWall Configuration" Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+            <TextBlock Text="https://nkriz.ir" Foreground="#5E6B84" FontSize="12" Margin="0,0,0,12"/>
+
+            <GroupBox Header="General Settings" Margin="0,0,0,12">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Default Videos Root" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DefaultVideosRoot}" Margin="6,4" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Fallback Folder" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FallbackFolder}" Margin="6,4" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Audio Enabled" VerticalAlignment="Center" />
+                    <CheckBox Grid.Row="2" Grid.Column="1" IsChecked="{Binding AudioEnabled}" Margin="6,4"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Orientation" VerticalAlignment="Center" />
+                    <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Source={StaticResource OrientationModes}}"
+                              SelectedItem="{Binding Orientation}" Margin="6,4" />
+                </Grid>
+            </GroupBox>
+
+            <GroupBox x:Name="DeviceSyncGroup" Header="Device Sync (API)" Margin="0,0,0,12">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="API Base URL" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DeviceApiBaseUrl}" Margin="6,4"
+                             ToolTip="Leave blank for offline mode (no syncing/downloads)." />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Device ID" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DeviceId}" Margin="6,4" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Device Secret" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding DeviceSecret}" Margin="6,4" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Online Sync" VerticalAlignment="Center" />
+                    <CheckBox Grid.Row="3" Grid.Column="1" IsChecked="{Binding DeviceOnlineSyncEnabled}" Margin="6,4"
+                              Content="Enable online sync (download config/videos)"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Sync Interval (minutes)" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding DeviceSyncIntervalMinutes}" Margin="6,4" />
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Download Root" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding DeviceDownloadRoot}" Margin="6,4" />
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Sync Download Root" VerticalAlignment="Center" />
+                    <CheckBox Grid.Row="6" Grid.Column="1" IsChecked="{Binding DeviceSyncDownloadRootWithConfig}" Margin="6,4"
+                              Content="Keep download root aligned with DefaultVideosRoot"/>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Header="Normal Schedules (lower priority)" Margin="0,0,0,12">
+                <DockPanel LastChildFill="True" Margin="12">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Add" Width="90" Margin="0,0,8,0" Click="OnAddSchedule"/>
+                        <Button Content="Remove" Width="90" Margin="0,0,8,0" Click="OnRemoveSchedule"/>
+                        <Button Content="Move Up" Width="90" Margin="0,0,8,0" Click="OnMoveScheduleUp"/>
+                        <Button Content="Move Down" Width="90" Click="OnMoveScheduleDown"/>
+                    </StackPanel>
+                    <DataGrid x:Name="SchedulesGrid" ItemsSource="{Binding Schedules}" SelectedItem="{Binding SelectedSchedule}" AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="Enabled" Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                            <DataGridTextColumn Header="Folder Path" Binding="{Binding FolderPath, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="Start (HH:mm)" Binding="{Binding StartTime, UpdateSourceTrigger=PropertyChanged}" Width="100"/>
+                            <DataGridTextColumn Header="End (HH:mm)" Binding="{Binding EndTime, UpdateSourceTrigger=PropertyChanged}" Width="100"/>
+                            <DataGridComboBoxColumn Header="Order" SelectedItemBinding="{Binding OrderMode, UpdateSourceTrigger=PropertyChanged}"
+                                                    ItemsSource="{Binding Source={StaticResource OrderModes}}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </GroupBox>
+
+            <GroupBox Header="Events (higher priority, may overlap)" Margin="0,0,0,12">
+                <DockPanel LastChildFill="True" Margin="12">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Add" Width="90" Margin="0,0,8,0" Click="OnAddEvent"/>
+                        <Button Content="Remove" Width="90" Margin="0,0,8,0" Click="OnRemoveEvent"/>
+                        <Button Content="Move Up" Width="90" Margin="0,0,8,0" Click="OnMoveEventUp"/>
+                        <Button Content="Move Down" Width="90" Click="OnMoveEventDown"/>
+                    </StackPanel>
+                    <DataGrid x:Name="EventsGrid" ItemsSource="{Binding Events}" SelectedItem="{Binding SelectedEvent}" AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="Enabled" Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                            <DataGridTextColumn Header="Folder Path" Binding="{Binding FolderPath, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="Start (HH:mm)" Binding="{Binding StartTime, UpdateSourceTrigger=PropertyChanged}" Width="100"/>
+                            <DataGridTextColumn Header="End (HH:mm)" Binding="{Binding EndTime, UpdateSourceTrigger=PropertyChanged}" Width="100"/>
+                            <DataGridComboBoxColumn Header="Order" SelectedItemBinding="{Binding OrderMode, UpdateSourceTrigger=PropertyChanged}"
+                                                    ItemsSource="{Binding Source={StaticResource OrderModes}}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </GroupBox>
+
+            <GroupBox Header="Test Current Match" Margin="0,0,0,12">
+                <StackPanel Margin="12">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Test Now" Width="120" Click="OnTestMatch"/>
+                        <TextBlock Text="{Binding TestResult}" Margin="12,4,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Startup" Margin="0,0,0,12">
+                <StackPanel Margin="12">
+                    <TextBlock Text="{Binding StartupStatus}" Margin="0,0,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Enable Startup" Width="140" Margin="0,0,8,0" Click="OnEnableStartup"/>
+                        <Button Content="Disable Startup" Width="140" Click="OnDisableStartup"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Uninstall" Margin="0,0,0,12">
+                <TextBlock Margin="12" TextWrapping="Wrap">
+                    Disable startup, close the player, and remove the program folder. User settings are stored in %LOCALAPPDATA%\VideoWallPlayer, or the directory selected by VIDEOWALL_CONFIG_DIR.
+                </TextBlock>
+            </GroupBox>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Save" Width="120" Margin="0,0,8,0" Click="OnSave"/>
+                <Button Content="Reload" Width="120" Click="OnReload"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

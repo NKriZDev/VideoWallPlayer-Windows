@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id        String   @id
+  createdAt DateTime @default(now())
+
+  devices   Device[]
+  videos    Video[]
+  settings  TenantSettings?
+  users     UserAccount[]
+  logs      DeviceSyncLog[]
+}
+
+model UserAccount {
+  username  String   @id
+  tenantId  String
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
+
+model TenantSettings {
+  tenantId          String   @id
+  defaultVideosRoot String
+  fallbackFolder    String
+  audioEnabled      Boolean
+  orientation       String
+  updatedAt         DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
+
+model Device {
+  id               String   @id
+  tenantId         String
+  name             String
+  secretHash       String
+  hardwareId       String?
+  createdAt        DateTime @default(now())
+  lastSeen         DateTime?
+  lastSyncAt       DateTime?
+  appVersion       String?
+  hostname         String?
+  diskFreeBytes    BigInt?
+  currentActiveRule String?
+
+  tenant      Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  assignments DeviceVideoAssignment[]
+  config      DeviceScheduleConfig?
+  logs        DeviceSyncLog[]
+}
+
+model Video {
+  id          String   @id
+  tenantId    String
+  filename    String
+  ext         String
+  sizeBytes   BigInt
+  sha256      String
+  mimeType    String
+  durationSec Int?
+  createdAt   DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  assignments DeviceVideoAssignment[]
+}
+
+model DeviceVideoAssignment {
+  deviceId String
+  videoId  String
+  createdAt DateTime @default(now())
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  video  Video  @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@id([deviceId, videoId])
+}
+
+model DeviceScheduleConfig {
+  deviceId   String  @id
+  jsonConfig String
+  configHash String
+  updatedAt  DateTime @updatedAt
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+}
+
+model DeviceSyncLog {
+  id        String   @id
+  deviceId  String
+  tenantId  String
+  message   String
+  createdAt DateTime @default(now())
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
